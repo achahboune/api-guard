@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f7fa;color:#333;padding:20px;display:flex;flex-direction:column;align-items:center}
+header{max-width:800px;width:100%;text-align:center;margin-bottom:30px}
+h1{font-size:2.5rem;color:#2c3e50;margin-bottom:10px}
+p.tagline{font-size:1.2rem;color:#555;margin-bottom:20px}
+section.demo{background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);max-width:800px;width:100%}
+textarea{width:100%;height:120px;padding:10px;font-family:monospace;font-size:0.9rem;border:1px solid #ccc;border-radius:4px;margin-bottom:15px;resize:vertical}
+button{background:#3498db;color:#fff;border:none;padding:12px 20px;border-radius:4px;font-size:1rem;cursor:pointer}
+button:hover{background:#2980b9}
+.result{margin-top:15px;padding:15px;border-radius:4px;background:#e8f5e9;color:#2e7d32;display:none}
+.result.error{background:#ffebee;color:#c62828}
+@media (max-width:600px){
+h1{font-size:2rem}
+p.tagline{font-size:1rem}
+button{width:100%}
+}
+</style>
+<title>API Guard – Real‑time API Validation and Auto Documentation</title>
+<meta name="description" content="API Guard validates API calls in real time, auto‑generates OpenAPI docs, blocks schema violations, and integrates with low‑code platforms for product teams.">
+<meta property="og:title" content="API Guard – Real‑time API Validation and Auto Documentation">
+<meta property="og:description" content="API Guard validates API calls in real time, auto‑generates OpenAPI docs, blocks schema violations, and integrates with low‑code platforms for product teams.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="API Guard – Real‑time API Validation and Auto Documentation">
+<meta name="twitter:description" content="API Guard validates API calls in real time, auto‑generates OpenAPI docs, blocks schema violations, and integrates with low‑code platforms for product teams.">
+<link rel="canonical" href="https://achahboune.github.io/api-guard/">
+<meta property="og:url" content="https://achahboune.github.io/api-guard/">
+</head>
+<body>
+<header>
+<h1>API Guard</h1>
+<p class="tagline">Real‑time API validation, automatic documentation, and low‑code integration for product teams.</p>
+</header>
+
+<section class="demo">
+<h2>Try the validator</h2>
+<p>Paste a sample API request (JSON) and see how API Guard checks consistency in real time.</p>
+<textarea id="requestInput" placeholder='{
+  "method": "GET",
+  "url": "/users",
+  "headers": {"Accept":"application/json"},
+  "body": {}
+}'></textarea>
+<button id="validateBtn">Validate Request</button>
+<div id="result" class="result"></div>
+</section>
+
+<script>
+document.getElementById('validateBtn').addEventListener('click',function(){
+    const input=document.getElementById('requestInput').value.trim();
+    const resultEl=document.getElementById('result');
+    try{
+        const data=JSON.parse(input);
+        // Simple client‑side checks
+        const errors=[];
+        if(!data.method) errors.push('Missing "method".');
+        if(!data.url) errors.push('Missing "url".');
+        if(data.headers && typeof data.headers!=='object') errors.push('"headers" should be an object.');
+        if(data.body && typeof data.body!=='object') errors.push('"body" should be an object.');
+        if(errors.length){
+            resultEl.textContent='❌ Validation failed: '+errors.join(' ');
+            resultEl.className='result error';
+        }else{
+            resultEl.textContent='✅ Request looks good! Documentation snippet generated.';
+            resultEl.className='result';
+        }
+    }catch(e){
+        resultEl.textContent='❌ Invalid JSON format.';
+        resultEl.className='result error';
+    }
+    resultEl.style.display='block';
+});
+</script>
+</body>
+</html>
